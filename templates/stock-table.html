@@ -1,0 +1,174 @@
+<template id="tpl-stock-table">
+
+<div>
+
+    <order-form
+        :upbjj-list="upbjjList"
+        :kategori-list="kategoriList"
+        @simpan="$emit('tambah',$event)"
+    ></order-form>
+
+    <div class="card">
+
+        <h2>Filter</h2>
+
+        <select v-model="filterUpbjj">
+
+            <option value="">
+                Semua UPBJJ
+            </option>
+
+            <option
+                v-for="item in upbjjList"
+            >
+                {{ item }}
+            </option>
+
+        </select>
+
+        <select
+            v-if="filterUpbjj"
+            v-model="filterKategori"
+        >
+
+            <option value="">
+                Semua Kategori
+            </option>
+
+            <option
+                v-for="item in kategoriList"
+            >
+                {{ item }}
+            </option>
+
+        </select>
+
+        <select v-model="sortBy">
+
+            <option value="">
+                Sort
+            </option>
+
+            <option value="judul">
+                Judul
+            </option>
+
+            <option value="harga">
+                Harga
+            </option>
+
+        </select>
+
+        <label>
+
+            <input
+                type="checkbox"
+                v-model="warningOnly"
+            >
+
+            Warning
+
+        </label>
+
+        <button @click="resetFilter">
+            Reset
+        </button>
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>UPBJJ</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Safety</th>
+                <th>Status</th>
+                <th>Aksi</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr
+                v-for="(item,index)
+                in filteredData"
+            >
+
+                <td>{{ item.kode }}</td>
+
+                <td>{{ item.judul }}</td>
+
+                <td>{{ item.kategori }}</td>
+
+                <td>{{ item.upbjj }}</td>
+
+                <td>
+                    {{ rupiah(item.harga) }}
+                </td>
+
+                <td>
+                    {{ item.qty }} buah
+                </td>
+
+                <td>
+                    {{ item.safety }} buah
+                </td>
+
+                <td>
+
+                    <span
+                        v-html="item.catatanHTML"
+                    ></span>
+
+                    <status-badge
+                        :qty="item.qty"
+                        :safety="item.safety"
+                    ></status-badge>
+
+                </td>
+
+                <td>
+
+                    <button
+                        @click=
+                        "konfirmasiHapus(item.kode)"
+                    >
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <app-modal :show="showModal">
+
+        <h3>
+            Yakin hapus data?
+        </h3>
+
+        <button @click="hapus">
+            Ya
+        </button>
+
+        <button @click="showModal=false">
+            Tidak
+        </button>
+
+    </app-modal>
+
+</div>
+
+</template>

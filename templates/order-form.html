@@ -1,0 +1,80 @@
+<template id="tpl-order-form">
+
+<div class="card">
+
+    <h2>Tambah Data</h2>
+
+    <input
+        v-model="form.kode"
+        placeholder="Kode"
+    >
+
+    <input
+        v-model="form.judul"
+        placeholder="Judul"
+    >
+
+    <select v-model="form.kategori">
+
+        <option value="">
+            Pilih Kategori
+        </option>
+
+        <option
+            v-for="item in kategoriList"
+        >
+            {{ item }}
+        </option>
+
+    </select>
+
+    <select v-model="form.upbjj">
+
+        <option value="">
+            Pilih UPBJJ
+        </option>
+
+        <option
+            v-for="item in upbjjList"
+        >
+            {{ item }}
+        </option>
+
+    </select>
+
+    <input
+        v-model="form.lokasiRak"
+        placeholder="Lokasi Rak"
+    >
+
+    <input
+        type="number"
+        v-model.number="form.harga"
+        placeholder="Harga"
+    >
+
+    <input
+        type="number"
+        v-model.number="form.qty"
+        placeholder="Qty"
+    >
+
+    <input
+        type="number"
+        v-model.number="form.safety"
+        placeholder="Safety"
+    >
+
+    <input
+        v-model="form.catatanHTML"
+        placeholder="Catatan"
+        @keyup.enter="simpan"
+    >
+
+    <button @click="simpan">
+        Simpan
+    </button>
+
+</div>
+
+</template>

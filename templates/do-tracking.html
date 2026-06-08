@@ -1,0 +1,151 @@
+<template id="tpl-do-tracking">
+
+<div>
+
+    <div class="card">
+
+        <h2>Tracking DO</h2>
+
+        <input
+            v-model="keyword"
+            placeholder="Cari DO / NIM"
+            @keyup.esc="resetSearch"
+        >
+
+    </div>
+
+    <div class="card">
+
+        <h2>Tambah DO</h2>
+
+        <input
+            v-model="form.nim"
+            placeholder="NIM"
+        >
+
+        <input
+            v-model="form.nama"
+            placeholder="Nama"
+        >
+
+        <select v-model="form.ekspedisi">
+
+            <option value="">
+                Pilih Ekspedisi
+            </option>
+
+            <option
+                v-for="item in pengirimanList"
+                :value="item.nama"
+            >
+                {{ item.nama }}
+            </option>
+
+        </select>
+
+        <select v-model="form.paket">
+
+            <option value="">
+                Pilih Paket
+            </option>
+
+            <option
+                v-for="item in paket"
+                :value="item.kode"
+            >
+                {{ item.kode }}
+                -
+                {{ item.nama }}
+            </option>
+
+        </select>
+
+        <div v-if="detailPaket">
+
+            <h4>Isi Paket</h4>
+
+            <ul>
+
+                <li
+                    v-for="isi in detailPaket.isi"
+                >
+                    {{ isi }}
+                </li>
+
+            </ul>
+
+        </div>
+
+        <input
+            type="date"
+            v-model="form.tanggalKirim"
+        >
+
+        <p>
+            Total :
+            {{ rupiah(form.total) }}
+        </p>
+
+        <button @click="tambahDO">
+            Simpan DO
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <div
+            v-for="item in hasilTracking"
+        >
+
+            <div
+                v-for="(value,key) in item"
+            >
+
+                <h3>{{ key }}</h3>
+
+                <p>
+                    Nama :
+                    {{ value.nama }}
+                </p>
+
+                <p>
+                    NIM :
+                    {{ value.nim }}
+                </p>
+
+                <p>
+                    Status :
+                    {{ value.status }}
+                </p>
+
+                <p>
+                    Ekspedisi :
+                    {{ value.ekspedisi }}
+                </p>
+
+                <ul>
+
+                    <li
+                        v-for=
+                        "jalan in value.perjalanan"
+                    >
+
+                        {{ jalan.waktu }}
+                        -
+                        {{ jalan.keterangan }}
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</template>
+

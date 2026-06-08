@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Bahan Ajar UT</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+</head>
+<body>
+
+<div id="template-container"></div>
+
+<div id="app">
+
+    <header>
+        <h1>Sistem Bahan Ajar UT</h1>
+
+        <button @click="tab='stok'">
+            Halaman Stok
+        </button>
+
+        <button @click="tab='tracking'">
+            Tracking DO
+        </button>
+    </header>
+
+    <section v-if="tab === 'stok'">
+        <ba-stock-table
+            :stok="stok"
+            :upbjj-list="upbjjList"
+            :kategori-list="kategoriList"
+            @hapus="hapusData"
+            @tambah="tambahData"
+        ></ba-stock-table>
+    </section>
+
+    <section v-if="tab === 'tracking'">
+        <do-tracking
+            :tracking="tracking"
+            :paket="paket"
+            :pengiriman-list="pengirimanList"
+        ></do-tracking>
+    </section>
+
+</div>
+
+<script src="js/services/api.js"></script>
+
+<script src="js/components/status-badge.js"></script>
+<script src="js/components/app-modal.js"></script>
+<script src="js/components/order-form.js"></script>
+<script src="js/components/stock-table.js"></script>
+<script src="js/components/do-tracking.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
